@@ -49,7 +49,7 @@ def seed(db: Session):
     if not db.query(models.InvoiceCounter).first():
         db.add(models.InvoiceCounter(id=1, year=year, last_sequence=0))
 
-    # Fee Catalogue - 2027 published LCCCA Academy fees.
+    # Fee Catalogue - 2026/27 academic year (2027 fee poster).
     fee_items = [
         ("Registration Fee - Babies Academy", "registration", "annual", 500.00, True, "Baby Class"),
         ("Tuition Fee - Babies Academy", "tuition", "monthly", 1838.00, True, "Baby Class"),
@@ -61,11 +61,10 @@ def seed(db: Session):
         ("Registration Fee - Grade 8-10", "registration", "annual", 1580.00, True, "Grade 8,Grade 9,Grade 10"),
         ("Tuition Fee - Grade 8-10", "tuition", "monthly", 2650.00, True, "Grade 8,Grade 9,Grade 10"),
         ("Sports & Culture - Grade 8-10", "sport", "monthly", 100.00, True, "Grade 8,Grade 9,Grade 10"),
-        ("After School Care - Internal Learners", "aftercare", "monthly", 550.00, False, None),
+        ("After School Care - Internal LCCA Learners", "aftercare", "monthly", 550.00, False, None),
         ("After School Care Registration - External Learners", "registration", "annual", 450.00, False, None),
         ("After School Care - External Learners", "aftercare", "monthly", 1035.00, False, None),
         ("Bus Fee - Standard Monthly Rate", "transport", "monthly", 1155.00, False, None),
-        ("Application Form", "other", "once_off", 50.00, False, None),
     ]
     created_fi = []
     for i, (name, cat, freq, amt, mandatory, grades) in enumerate(fee_items):
