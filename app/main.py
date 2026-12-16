@@ -144,7 +144,6 @@ PAGE_ROUTES = {
     "/learners": ("learners.html", "learners"),
     "/parents": ("parents.html", "parents"),
     "/fee-items": ("fee_items.html", "fee-items"),
-    "/fees": ("fees.html", "fees"),
     "/payments": ("payments.html", "payments"),
     "/invoices": ("invoices.html", "invoices"),
     "/email-logs": ("email_logs.html", "email-logs"),
@@ -154,6 +153,8 @@ PAGE_ROUTES = {
     "/month-end": ("month_end.html", "month-end"),
     "/imports": ("imports.html", "imports"),
     "/settings": ("settings.html", "settings"),
+    "/forgot-password": ("forgot_password.html", "forgot-password"),
+    "/reset-password": ("reset_password.html", "reset-password"),
 }
 
 
@@ -166,6 +167,12 @@ def startup():
 @app.get("/", include_in_schema=False)
 def root():
     return RedirectResponse(url="/login")
+
+
+@app.get("/fees", include_in_schema=False)
+def legacy_fees_page():
+    """Keep old bookmarks working while Fee Catalogue is the only fee UI."""
+    return RedirectResponse(url="/fee-items", status_code=308)
 
 
 @app.get("/login", include_in_schema=False)
