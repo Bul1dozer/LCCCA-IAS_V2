@@ -59,24 +59,9 @@
         <button type="submit" class="btn-lcca-primary" id="twoFactorBtn">Verify</button>
       </form>
 
-      <div class="auth-helper">
-        <strong>Demo credentials</strong> &mdash; Username: <code>admin</code> &middot; Password: <code>admin123</code>
+      <div class="auth-helper text-center" style="margin-top:18px;">
+        <a href="/forgot-password">Forgot Password?</a>
       </div>
-
-      <div class="auth-helper" style="margin-top:14px;">
-        <strong>Recover access</strong>
-        <form id="passwordResetForm" class="mt-2">
-          <input type="text" id="resetUsername" class="form-control form-control-sm mb-2" placeholder="Username" autocomplete="username">
-          <input type="email" id="resetEmail" class="form-control form-control-sm mb-2" placeholder="Email" autocomplete="email">
-          <button type="submit" class="btn-lcca btn-lcca-outline btn-lcca-sm">Request Recovery Token</button>
-        </form>
-        <form id="passwordResetConfirmForm" class="mt-2">
-          <input type="text" id="resetToken" class="form-control form-control-sm mb-2" placeholder="Recovery token">
-          <input type="password" id="resetNewPassword" class="form-control form-control-sm mb-2" placeholder="New password">
-          <input type="password" id="resetConfirmPassword" class="form-control form-control-sm mb-2" placeholder="Confirm new password">
-          <button type="submit" class="btn-lcca btn-lcca-gold btn-lcca-sm">Reset Password</button>
-        </form>
-        <div id="resetStatus" class="cell-muted" style="font-size:0.8rem;"></div>
       </div>
     </div>
   </div>
@@ -88,7 +73,6 @@
   const errorBox = document.getElementById("loginError");
   const btn = document.getElementById("loginBtn");
   const twoFactorBtn = document.getElementById("twoFactorBtn");
-  const resetStatus = document.getElementById("resetStatus");
 
   function csrfHeaders() {
     const token = document.cookie
@@ -100,39 +84,6 @@
       .join("=") || "";
     return token ? { "X-CSRF-Token": decodeURIComponent(token) } : {};
   }
-
-  document.getElementById("passwordResetForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const username = document.getElementById("resetUsername").value.trim();
-    const email = document.getElementById("resetEmail").value.trim();
-    try {
-      const data = await fetch("/api/auth/forgot-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, email }),
-      }).then(r => r.json());
-      resetStatus.textContent = data.message || "Recovery token issued.";
-    } catch (err) {
-      resetStatus.textContent = err.message;
-    }
-  });
-
-  document.getElementById("passwordResetConfirmForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const token = document.getElementById("resetToken").value.trim();
-    const newPassword = document.getElementById("resetNewPassword").value;
-    const confirmPassword = document.getElementById("resetConfirmPassword").value;
-    try {
-      const data = await fetch("/api/auth/reset-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", ...csrfHeaders() },
-        body: JSON.stringify({ token, new_password: newPassword, confirm_password: confirmPassword }),
-      }).then(r => r.json());
-      resetStatus.textContent = data.message || "Password updated.";
-    } catch (err) {
-      resetStatus.textContent = err.message;
-    }
-  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
