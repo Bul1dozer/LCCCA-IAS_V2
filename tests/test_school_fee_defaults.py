@@ -30,7 +30,6 @@ def test_seed_fee_catalogue_matches_2027_fee_form():
         '("After School Care Registration - External Learners", "registration", "annual", 450.00',
         '("After School Care - External Learners", "aftercare", "monthly", 1035.00',
         '("Bus Fee - Standard Monthly Rate", "transport", "monthly", 1155.00',
-        '("Application Form", "other", "once_off", 50.00',
     ]
 
     for row in expected_fee_rows:
@@ -44,3 +43,11 @@ def test_learner_invoice_generation_persists_selected_billing_period():
     assert "billing_period: Optional[str] = None" in schemas
     assert 'billing_period = payload.billing_period or payload.due_date.strftime("%Y-%m")' in invoice_router
     assert "billing_period=billing_period" in invoice_router
+
+
+def test_application_form_is_not_seeded_as_a_billing_fee():
+    seed_data = (ROOT / "app" / "seed_data.py").read_text()
+
+    assert '"Application Form"' not in seed_data
+    assert '"After School Care - Internal LCCA Learners", "aftercare", "monthly", 550.00' in seed_data
+    assert '"After School Care - External Learners", "aftercare", "monthly", 1035.00' in seed_data
